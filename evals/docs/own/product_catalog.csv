@@ -1,0 +1,16 @@
+sku,product_name,category,list_price_eur,launch_year,status
+QB-1001,Fernlight Desk Lamp,lighting,89.00,2021,active
+QB-1002,Fernlight Desk Lamp Mini,lighting,59.00,2022,active
+QB-1003,Halo Clip Lamp,lighting,45.00,2020,discontinued
+QB-1004,Lumen Bar 60,lighting,129.00,2023,active
+QB-1005,Lumen Bar 90,lighting,169.00,2023,active
+QB-1006,Driftwood Monitor Riser,desk accessories,74.00,2021,active
+QB-1007,Pebble Cable Organizer,desk accessories,19.50,2022,active
+QB-1008,Slate Document Tray,desk accessories,34.00,2019,discontinued
+QB-1009,Tallinn Footrest,ergonomics,99.00,2024,active
+QB-1010,Ghent Laptop Stand,ergonomics,64.00,2024,active
+QB-1011,Quiet Hours Desk Clock,desk accessories,42.00,2020,active
+QB-1012,Northlight Daylight Panel,lighting,210.00,2025,active
+QB-1013,Orbit Wireless Charger,electronics,49.00,2023,active
+QB-1014,Orbit Wireless Charger Duo,electronics,79.00,2025,active
+QB-1015,Canvas Desk Mat,desk accessories,29.00,2018,discontinued

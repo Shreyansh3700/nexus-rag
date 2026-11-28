@@ -144,6 +144,8 @@ MILVUS_HYBRID_CANDIDATE_K=20
 MILVUS_RRF_K=60
 MILVUS_TOKEN=root:Milvus
 RETRIEVAL_MAX_COSINE_DISTANCE=0.6
+RETRIEVAL_MAX_CHUNKS_PER_DOCUMENT=2
+RETRIEVAL_VERSION_AWARE=true
 
 # Cross-encoder reranking
 RERANKER_ENABLED=true
@@ -470,6 +472,7 @@ docker compose logs -f worker
 ## Notes
 
 - The context sent to the model is trimmed to the most recent configured number of messages. Update `MAX_CHAT_HISTORY_MESSAGES` in `.env` to change the window.
+- `RETRIEVAL_MAX_CHUNKS_PER_DOCUMENT` (default 2) caps how many chunks one document can place in the final context, so a large or duplicated document cannot fill every slot (0 disables). `RETRIEVAL_VERSION_AWARE` (default true) moves chunks from files named with a different year behind the rest when the question names a year (for example `handbook_2025.docx` for a question about 2024). Both were chosen with the retrieval eval in `evals/`.
 - `MILVUS_TOP_K` controls how many document chunks are retrieved per query (default 5).
 - `RETRIEVAL_MAX_COSINE_DISTANCE` (default 0.6) drops dense-search candidates whose cosine distance to the query exceeds it, before ranking/reranking — a relevance floor so weakly-matching chunks aren't treated as authoritative context. 0.6 is a starting point for `text-embedding-3-small`; tune it against your own documents (retrieval scores are visible in the `SOURCES-TRACE`/`Running hybrid retrieval` debug logs).
 - When `RERANKER_ENABLED=true`, the app retrieves up to `RERANKER_CANDIDATE_K`

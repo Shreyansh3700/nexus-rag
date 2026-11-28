@@ -84,6 +84,65 @@ def _format_context(chunks: list[dict]) -> str:
     )
 
 
+# A four-digit year that is not part of a longer number. No \b: filenames such
+# as "handbook_2024.docx" have "_" before the year, and "_" is a word character.
+_YEAR_PATTERN = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
+
+
+def _years(text: str) -> set[str]:
+    return set(_YEAR_PATTERN.findall(text or ""))
+
+
+def select_final_chunks(
+    query: str,
+    chunks: list[dict],
+    top_k: int,
+    *,
+    max_per_document: int,
+    version_aware: bool,
+) -> list[dict]:
+    """Choose the final *top_k* chunks from a ranked candidate list.
+
+    1. Version awareness: when the query names a year, chunks from files whose
+       name contains only other years move behind all other chunks. Order is
+       otherwise kept. Files without a year in the name are not affected.
+    2. Diversity: at most *max_per_document* chunks per document, so one large
+       or duplicated document cannot fill every slot. If there are not enough
+       other documents, the remaining slots are filled in rank order.
+       0 disables the cap.
+    """
+    ordered = chunks
+    asked_years = _years(query) if version_aware else set()
+    if asked_years:
+
+        def other_version(chunk: dict) -> bool:
+            file_years = _years(chunk.get("filename", ""))
+            return bool(file_years) and not (file_years & asked_years)
+
+        ordered = [c for c in chunks if not other_version(c)] + [
+            c for c in chunks if other_version(c)
+        ]
+
+    if max_per_document <= 0:
+        return ordered[:top_k]
+
+    selected: list[dict] = []
+    overflow: list[dict] = []
+    per_document: dict[str, int] = {}
+    for chunk in ordered:
+        if len(selected) == top_k:
+            break
+        key = chunk.get("document_id") or chunk.get("filename", "")
+        if per_document.get(key, 0) < max_per_document:
+            per_document[key] = per_document.get(key, 0) + 1
+            selected.append(chunk)
+        else:
+            overflow.append(chunk)
+    if len(selected) < top_k:
+        selected.extend(overflow[: top_k - len(selected)])
+    return selected
+
+
 def _scope_filter(user_id: str, session_id: str) -> str:
     return (
         f'user_id == "{milvus_filter_value(user_id)}" '
@@ -143,6 +202,7 @@ def _hybrid_search(
         {
             "text": entity["text"],
             "filename": entity.get("filename", "Unknown document"),
+            "document_id": entity.get("document_id"),
             "page": entity.get("page"),
             "chunk": entity.get("chunk_index", 0),
         }
@@ -179,35 +239,38 @@ async def retrieve_context(
             )
             return RetrievalResult(context="", sources=[])
 
+        # Fetch more candidates than we return, so the final selection
+        # (version awareness, per-document cap) has room to work.
+        candidate_k = (
+            settings.reranker_candidate_k
+            if rerank
+            else max(top_k, settings.milvus_hybrid_candidate_k)
+        )
         logger.debug(
             "Running hybrid retrieval: user_id=%s session_id=%s candidates=%s "
             "rerank_enabled=%s max_cosine_distance=%s",
             user_id,
             session_id,
-            settings.reranker_candidate_k
-            if rerank
-            else max(top_k, settings.milvus_hybrid_candidate_k),
+            candidate_k,
             rerank,
             settings.retrieval_max_cosine_distance,
         )
         query_vector = await embedding_service.aembed_query(query)
-        retrieval_k = settings.reranker_candidate_k if rerank else top_k
         chunks = await asyncio.to_thread(
             _hybrid_search,
             milvus_client=milvus_client,
             query=query,
             query_vector=query_vector,
             filter_expr=filter_expr,
-            top_k=retrieval_k,
+            top_k=candidate_k,
         )
+        final_k = top_k
         reranked = False
         if rerank:
+            final_k = min(settings.reranker_top_k or top_k, top_k)
             try:
-                chunks = await rerank_chunks(
-                    query=query,
-                    chunks=chunks,
-                    top_k=min(settings.reranker_top_k or top_k, top_k),
-                )
+                # Score every candidate; the cut to final_k happens below.
+                chunks = await rerank_chunks(query=query, chunks=chunks, top_k=len(chunks))
                 reranked = True
             except Exception:
                 logger.warning(
@@ -216,7 +279,14 @@ async def retrieve_context(
                     session_id,
                     exc_info=True,
                 )
-                chunks = chunks[:top_k]
+                final_k = top_k
+        chunks = select_final_chunks(
+            query,
+            chunks,
+            final_k,
+            max_per_document=settings.retrieval_max_chunks_per_document,
+            version_aware=settings.retrieval_version_aware,
+        )
         logger.info(
             "Hybrid retrieval: user_id=%s session_id=%s chunks_returned=%s reranked=%s",
             user_id,

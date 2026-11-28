@@ -75,6 +75,12 @@ class Settings(BaseSettings):
     # larger than this are dropped. 0.6 is a starting point for
     # text-embedding-3-small, not a measured value.
     retrieval_max_cosine_distance: float = Field(0.6, ge=0, le=2)
+    # Final selection (see retriever.select_final_chunks). At most this many
+    # chunks per document in the final context; 0 disables the cap.
+    retrieval_max_chunks_per_document: int = Field(2, ge=0)
+    # When the query names a year, rank chunks from files named with a
+    # different year last.
+    retrieval_version_aware: bool = True
 
     # --- Cross-encoder reranker -------------------------------------------
     reranker_enabled: bool = True

@@ -1,0 +1,5358 @@
+{
+  "created_at": "20261128T180346Z",
+  "k": 5,
+  "candidate_k": 30,
+  "settings": {
+    "embedding_model": "text-embedding-3-small",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "milvus_rrf_k": 60,
+    "milvus_hybrid_candidate_k": 20,
+    "retrieval_max_cosine_distance": 0.6
+  },
+  "rerank_failures": 0,
+  "overall": {
+    "dense": {
+      "hit@k": 0.6571428571428571,
+      "hit@1": 0.4857142857142857,
+      "mrr": 0.5619047619047619,
+      "recall": 0.6428571428571429
+    },
+    "bm25": {
+      "hit@k": 0.8285714285714286,
+      "hit@1": 0.6,
+      "mrr": 0.6928571428571428,
+      "recall": 0.8285714285714286
+    },
+    "hybrid": {
+      "hit@k": 0.8571428571428571,
+      "hit@1": 0.5714285714285714,
+      "mrr": 0.6685714285714286,
+      "recall": 0.8571428571428571
+    },
+    "hybrid_rerank": {
+      "hit@k": 0.8857142857142857,
+      "hit@1": 0.5142857142857142,
+      "mrr": 0.6685714285714286,
+      "recall": 0.8714285714285714
+    },
+    "hybrid@30": {
+      "hit@k": 1.0,
+      "hit@1": 0.5714285714285714,
+      "mrr": 0.6781416202844774,
+      "recall": 1.0
+    }
+  },
+  "by_type": {
+    "fact": {
+      "dense": {
+        "hit@k": 0.5,
+        "hit@1": 0.4,
+        "mrr": 0.45,
+        "recall": 0.5
+      },
+      "bm25": {
+        "hit@k": 0.9,
+        "hit@1": 0.5,
+        "mrr": 0.65,
+        "recall": 0.9
+      },
+      "hybrid": {
+        "hit@k": 0.8,
+        "hit@1": 0.4,
+        "mrr": 0.5366666666666666,
+        "recall": 0.8
+      },
+      "hybrid_rerank": {
+        "hit@k": 0.8,
+        "hit@1": 0.5,
+        "mrr": 0.6166666666666667,
+        "recall": 0.8
+      },
+      "hybrid@30": {
+        "hit@k": 1.0,
+        "hit@1": 0.4,
+        "mrr": 0.5576190476190476,
+        "recall": 1.0
+      }
+    },
+    "keyword": {
+      "dense": {
+        "hit@k": 0.5,
+        "hit@1": 0.375,
+        "mrr": 0.4375,
+        "recall": 0.5
+      },
+      "bm25": {
+        "hit@k": 1.0,
+        "hit@1": 0.75,
+        "mrr": 0.875,
+        "recall": 1.0
+      },
+      "hybrid": {
+        "hit@k": 1.0,
+        "hit@1": 0.75,
+        "mrr": 0.8229166666666666,
+        "recall": 1.0
+      },
+      "hybrid_rerank": {
+        "hit@k": 1.0,
+        "hit@1": 0.75,
+        "mrr": 0.875,
+        "recall": 1.0
+      },
+      "hybrid@30": {
+        "hit@k": 1.0,
+        "hit@1": 0.75,
+        "mrr": 0.8095238095238095,
+        "recall": 1.0
+      }
+    },
+    "multi": {
+      "dense": {
+        "hit@k": 1.0,
+        "hit@1": 0.8,
+        "mrr": 0.8666666666666667,
+        "recall": 0.9
+      },
+      "bm25": {
+        "hit@k": 0.8,
+        "hit@1": 0.8,
+        "mrr": 0.8,
+        "recall": 0.8
+      },
+      "hybrid": {
+        "hit@k": 1.0,
+        "hit@1": 0.8,
+        "mrr": 0.84,
+        "recall": 1.0
+      },
+      "hybrid_rerank": {
+        "hit@k": 0.8,
+        "hit@1": 0.4,
+        "mrr": 0.54,
+        "recall": 0.7
+      },
+      "hybrid@30": {
+        "hit@k": 1.0,
+        "hit@1": 0.8,
+        "mrr": 0.84,
+        "recall": 1.0
+      }
+    },
+    "paraphrase": {
+      "dense": {
+        "hit@k": 0.6666666666666666,
+        "hit@1": 0.3333333333333333,
+        "mrr": 0.48148148148148145,
+        "recall": 0.6666666666666666
+      },
+      "bm25": {
+        "hit@k": 0.5555555555555556,
+        "hit@1": 0.3333333333333333,
+        "mrr": 0.4166666666666667,
+        "recall": 0.5555555555555556
+      },
+      "hybrid": {
+        "hit@k": 0.6666666666666666,
+        "hit@1": 0.3333333333333333,
+        "mrr": 0.4722222222222222,
+        "recall": 0.6666666666666666
+      },
+      "hybrid_rerank": {
+        "hit@k": 0.8888888888888888,
+        "hit@1": 0.4444444444444444,
+        "mrr": 0.6148148148148148,
+        "recall": 0.8888888888888888
+      },
+      "hybrid@30": {
+        "hit@k": 1.0,
+        "hit@1": 0.3333333333333333,
+        "mrr": 0.49806397306397304,
+        "recall": 1.0
+      }
+    },
+    "version": {
+      "dense": {
+        "hit@k": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "bm25": {
+        "hit@k": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "hybrid": {
+        "hit@k": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "hybrid_rerank": {
+        "hit@k": 1.0,
+        "hit@1": 0.3333333333333333,
+        "mrr": 0.6666666666666666,
+        "recall": 1.0
+      },
+      "hybrid@30": {
+        "hit@k": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      }
+    }
+  },
+  "latency": {
+    "dense": {
+      "p50_ms": 8.057295000071463,
+      "p95_ms": 13.590506000014102
+    },
+    "bm25": {
+      "p50_ms": 5.337601999940489,
+      "p95_ms": 7.084046000045419
+    },
+    "hybrid": {
+      "p50_ms": 8.248474999959399,
+      "p95_ms": 13.73447399998895
+    },
+    "hybrid_rerank": {
+      "p50_ms": 1828.8060439998617,
+      "p95_ms": 3220.518568999978
+    },
+    "hybrid@30": {
+      "p50_ms": 6.692810999993526,
+      "p95_ms": 12.48515400004635
+    }
+  },
+  "questions": [
+    {
+      "id": "hb-01",
+      "type": "fact",
+      "question": "How many days of paid annual leave do full-time employees get under the 2025 handbook?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 42,
+            "chunk": 251
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 42,
+            "chunk": 251
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 46,
+            "chunk": 282
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-02",
+      "type": "fact",
+      "question": "How long is the probation period at Quillbrook Labs?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid_rerank": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-03",
+      "type": "keyword",
+      "question": "What is form EXP-7 used for?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.25,
+          "recall": 1.0,
+          "first_rank": 4
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.14285714285714285,
+          "recall": 1.0,
+          "first_rank": 7
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 41,
+            "chunk": 243
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 42,
+            "chunk": 253
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 61,
+            "chunk": 361
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 40,
+            "chunk": 241
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 23,
+            "chunk": 147
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 48,
+            "chunk": 295
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 48,
+            "chunk": 296
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 42,
+            "chunk": 254
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 48,
+            "chunk": 295
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 60,
+            "chunk": 358
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 60,
+            "chunk": 355
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 41,
+            "chunk": 243
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 42,
+            "chunk": 253
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 23,
+            "chunk": 147
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 45,
+            "chunk": 272
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-04",
+      "type": "keyword",
+      "question": "What is SEC-112?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 29,
+            "chunk": 81
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 48,
+            "chunk": 296
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 29,
+            "chunk": 81
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 48,
+            "chunk": 296
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 24,
+            "chunk": 150
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 16,
+            "chunk": 45
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 32,
+            "chunk": 202
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-05",
+      "type": "keyword",
+      "question": "What is the QB-Key and where is it required?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 35,
+            "chunk": 222
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 35,
+            "chunk": 222
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 191
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 59
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-06",
+      "type": "paraphrase",
+      "question": "I have the flu. According to the 2025 handbook, after how many days off do I need a medical certificate?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.041666666666666664,
+          "recall": 1.0,
+          "first_rank": 24
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        }
+      },
+      "top": {
+        "dense": [],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 55,
+            "chunk": 340
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 26,
+            "chunk": 167
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 36,
+            "chunk": 228
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 55,
+            "chunk": 340
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 26,
+            "chunk": 167
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 36,
+            "chunk": 228
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 47
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-07",
+      "type": "paraphrase",
+      "question": "How much money do new hires get in 2025 to set up their desk at home?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 11,
+            "chunk": 70
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 55,
+            "chunk": 340
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 11,
+            "chunk": 70
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-08",
+      "type": "paraphrase",
+      "question": "Under the 2025 rules, how much warning must a team manager give before quitting?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 54
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 37,
+            "chunk": 235
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 50,
+            "chunk": 305
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 41,
+            "chunk": 243
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 37,
+            "chunk": 236
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 54
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 37,
+            "chunk": 235
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 50,
+            "chunk": 305
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 41,
+            "chunk": 243
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 17,
+            "chunk": 102
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 48,
+            "chunk": 291
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 31,
+            "chunk": 197
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 28,
+            "chunk": 177
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-09",
+      "type": "paraphrase",
+      "question": "Can I take a plane to a business meeting in a city 300 km away?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.25,
+          "recall": 1.0,
+          "first_rank": 4
+        },
+        "hybrid": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.1,
+          "recall": 1.0,
+          "first_rank": 10
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.2,
+          "recall": 1.0,
+          "first_rank": 5
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 6,
+            "chunk": 34
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 57
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 10,
+            "chunk": 60
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 55
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 10,
+            "chunk": 58
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 17,
+            "chunk": 106
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 13,
+            "chunk": 80
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 6,
+            "chunk": 34
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 19,
+            "chunk": 115
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 6,
+            "chunk": 34
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 11,
+            "chunk": 69
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 50
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 10,
+            "chunk": 59
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 17,
+            "chunk": 106
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 6,
+            "chunk": 34
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 17,
+            "chunk": 106
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 55
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 19,
+            "chunk": 115
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-10",
+      "type": "version",
+      "question": "How many days per week could employees work from home under the 2024 handbook?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 10,
+            "chunk": 63
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 45,
+            "chunk": 276
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 45,
+            "chunk": 276
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 44,
+            "chunk": 265
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-11",
+      "type": "version",
+      "question": "What were the core hours in the 2024 handbook?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 11,
+            "chunk": 28
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 11,
+            "chunk": 28
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 4,
+            "chunk": 5
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-12",
+      "type": "version",
+      "question": "Within how many hours must a lost laptop be reported under the 2025 handbook?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 46,
+            "chunk": 283
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 46,
+            "chunk": 283
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-13",
+      "type": "multi",
+      "question": "How did parental leave change between the 2024 and 2025 handbooks?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 15,
+            "chunk": 95
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 33,
+            "chunk": 208
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 15,
+            "chunk": 95
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 33,
+            "chunk": 213
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 31,
+            "chunk": 197
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 32,
+            "chunk": 203
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-14",
+      "type": "multi",
+      "question": "By how much did the yearly learning budget increase from 2024 to 2025?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 0.5,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 0.5,
+          "first_rank": 2
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 54
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 16,
+            "chunk": 43
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 54
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 16,
+            "chunk": 43
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 32,
+            "chunk": 203
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 32,
+            "chunk": 204
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 33,
+            "chunk": 213
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 34,
+            "chunk": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-15",
+      "type": "multi",
+      "question": "How much would an employee pay for one Fernlight Desk Lamp with the employee discount?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 49
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-16",
+      "type": "multi",
+      "question": "Can employees buy the Halo Clip Lamp with the employee discount?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-17",
+      "type": "keyword",
+      "question": "What is the list price of QB-1012?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 22,
+            "chunk": 137
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 22,
+            "chunk": 137
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 1
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 4,
+            "chunk": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-18",
+      "type": "multi",
+      "question": "Which Quillbrook Labs products were launched in 2025?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "bm25": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.2,
+          "recall": 1.0,
+          "first_rank": 5
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.2,
+          "recall": 1.0,
+          "first_rank": 5
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.2,
+          "recall": 1.0,
+          "first_rank": 5
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 10,
+            "chunk": 58
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "product_catalog.csv",
+            "page": null,
+            "chunk": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-19",
+      "type": "fact",
+      "question": "What is the daily meal allowance for an international business trip under the 2025 handbook?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.2,
+          "recall": 1.0,
+          "first_rank": 5
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.2,
+          "recall": 1.0,
+          "first_rank": 5
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 47
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 44,
+            "chunk": 267
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 7,
+            "chunk": 40
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 7,
+            "chunk": 43
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 42,
+            "chunk": 254
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 48
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 47
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 47
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 7,
+            "chunk": 40
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 7,
+            "chunk": 43
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 47
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 45,
+            "chunk": 274
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 44,
+            "chunk": 265
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-20",
+      "type": "fact",
+      "question": "Who must approve an expense claim of 800 EUR?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 49,
+            "chunk": 297
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 38,
+            "chunk": 239
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 47,
+            "chunk": 284
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 28,
+            "chunk": 181
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 29,
+            "chunk": 183
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 45,
+            "chunk": 274
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 46,
+            "chunk": 280
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "quillbrook_handbook_2024.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "quillbrook_handbook_2025.docx",
+            "page": null,
+            "chunk": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-01",
+      "type": "fact",
+      "question": "What are the six Functions of the NIST CSF 2.0 Core?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 4,
+            "chunk": 5
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 10,
+            "chunk": 26
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 6,
+            "chunk": 12
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 89
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 6,
+            "chunk": 12
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 11,
+            "chunk": 28
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 6,
+            "chunk": 12
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 4,
+            "chunk": 5
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 11,
+            "chunk": 28
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 9,
+            "chunk": 22
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 6,
+            "chunk": 12
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 10,
+            "chunk": 26
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-02",
+      "type": "keyword",
+      "question": "What does the GV.OC category cover in NIST CSF 2.0?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 57
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 2,
+            "chunk": 3
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 90
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 7,
+            "chunk": 18
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 57
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 21,
+            "chunk": 59
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 22,
+            "chunk": 62
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 57
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 21,
+            "chunk": 59
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 2,
+            "chunk": 3
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 57
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 21,
+            "chunk": 59
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 23,
+            "chunk": 65
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 22,
+            "chunk": 62
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-03",
+      "type": "paraphrase",
+      "question": "How can an industry group publish a shared set of cybersecurity goals that companies use as a starting point?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 5,
+            "chunk": 9
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 5,
+            "chunk": 11
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 14,
+            "chunk": 39
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 16,
+            "chunk": 45
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 6,
+            "chunk": 13
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 88
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 11,
+            "chunk": 29
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 6,
+            "chunk": 14
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 3,
+            "chunk": 4
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 17,
+            "chunk": 48
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 6,
+            "chunk": 14
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 88
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 11,
+            "chunk": 29
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 14,
+            "chunk": 39
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 2,
+            "chunk": 1
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 11,
+            "chunk": 29
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 88
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 17,
+            "chunk": 48
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 16,
+            "chunk": 45
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 30,
+            "chunk": 87
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-04",
+      "type": "keyword",
+      "question": "What does Tier 1 (Partial) mean for cybersecurity risk governance in the CSF?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 29,
+            "chunk": 81
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 12,
+            "chunk": 34
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 13,
+            "chunk": 35
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 30,
+            "chunk": 85
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 2,
+            "chunk": 2
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 90
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 29,
+            "chunk": 81
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 12,
+            "chunk": 34
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 30,
+            "chunk": 85
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 6,
+            "chunk": 13
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 29,
+            "chunk": 81
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 12,
+            "chunk": 34
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 90
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 30,
+            "chunk": 85
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 13,
+            "chunk": 35
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 12,
+            "chunk": 34
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 29,
+            "chunk": 81
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 90
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 13,
+            "chunk": 35
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 30,
+            "chunk": 85
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-05",
+      "type": "fact",
+      "question": "What is the purpose of the RESPOND Function in NIST CSF 2.0?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.06666666666666667,
+          "recall": 1.0,
+          "first_rank": 15
+        },
+        "hybrid_rerank": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 10,
+            "chunk": 26
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 27,
+            "chunk": 76
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 9,
+            "chunk": 22
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 10,
+            "chunk": 26
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 31,
+            "chunk": 89
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 27,
+            "chunk": 76
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 10,
+            "chunk": 26
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 27,
+            "chunk": 76
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 9,
+            "chunk": 22
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 10,
+            "chunk": 26
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 8,
+            "chunk": 19
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 5,
+            "chunk": 8
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 2,
+            "chunk": 1
+          },
+          {
+            "filename": "nist_csf_2.0.pdf",
+            "page": 20,
+            "chunk": 56
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-06",
+      "type": "fact",
+      "question": "How much can I deduct for business gifts to one person in a tax year?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 16,
+            "chunk": 101
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 17,
+            "chunk": 103
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 17,
+            "chunk": 102
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 37,
+            "chunk": 234
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 41,
+            "chunk": 246
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 16,
+            "chunk": 101
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 25,
+            "chunk": 160
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 37,
+            "chunk": 234
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 49
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 54
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 16,
+            "chunk": 101
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 37,
+            "chunk": 234
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 41,
+            "chunk": 246
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 25,
+            "chunk": 161
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 17,
+            "chunk": 103
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 16,
+            "chunk": 101
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 37,
+            "chunk": 234
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 23,
+            "chunk": 142
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 30,
+            "chunk": 193
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 29,
+            "chunk": 187
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-07",
+      "type": "fact",
+      "question": "What is the 2025 standard mileage rate for business use of a car?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.14285714285714285,
+          "recall": 1.0,
+          "first_rank": 7
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 126
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 34,
+            "chunk": 218
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 125
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 123
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 22,
+            "chunk": 140
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 34,
+            "chunk": 217
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 44,
+            "chunk": 269
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 122
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 123
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 1,
+            "chunk": 2
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 123
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 34,
+            "chunk": 217
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 44,
+            "chunk": 269
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 125
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 126
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 44,
+            "chunk": 269
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 1,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 20,
+            "chunk": 122
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 34,
+            "chunk": 217
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 34,
+            "chunk": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-08",
+      "type": "paraphrase",
+      "question": "What portion of my food costs on a work trip can I write off?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.09090909090909091,
+          "recall": 1.0,
+          "first_rank": 11
+        },
+        "hybrid_rerank": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 7,
+            "chunk": 38
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 51
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 47
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 49
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 15,
+            "chunk": 92
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 55,
+            "chunk": 340
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 3,
+            "chunk": 14
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 6,
+            "chunk": 35
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 42,
+            "chunk": 251
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 19,
+            "chunk": 116
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 6,
+            "chunk": 35
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 10,
+            "chunk": 60
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 9,
+            "chunk": 51
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 7,
+            "chunk": 37
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 50
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 6,
+            "chunk": 35
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 11,
+            "chunk": 69
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 8,
+            "chunk": 47
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 5,
+            "chunk": 30
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 6,
+            "chunk": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-09",
+      "type": "paraphrase",
+      "question": "If I work in one city but my family lives in another, which one counts as my home for tax purposes?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 19
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 21
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 3,
+            "chunk": 16
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 22
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 20
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 3,
+            "chunk": 16
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 22
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 3,
+            "chunk": 15
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 17,
+            "chunk": 106
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 18,
+            "chunk": 111
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 3,
+            "chunk": 16
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 22
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 19
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 21
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 18,
+            "chunk": 111
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 22
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 3,
+            "chunk": 16
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 19
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 4,
+            "chunk": 23
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 5,
+            "chunk": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-10",
+      "type": "keyword",
+      "question": "What does the invalid_grant error mean in OAuth 2.0?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 128
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 93
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 109
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 106
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 110
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 128
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 106
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 144
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 130
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 104
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 128
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 106
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 91
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 93
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 109
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 128
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 144
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 106
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 119
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 138
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-11",
+      "type": "fact",
+      "question": "What are the four grant types defined in OAuth 2.0?",
+      "scores": {
+        "dense": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.3333333333333333,
+          "recall": 1.0,
+          "first_rank": 3
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 6
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 199
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 91
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 120
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 128
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 23
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 72
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 141
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 143
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 25
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 23
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 199
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 72
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 120
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 141
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 72
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 23
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 199
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 141
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-12",
+      "type": "paraphrase",
+      "question": "How long should an OAuth authorization code stay valid?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.5,
+          "recall": 1.0,
+          "first_rank": 2
+        },
+        "bm25": {
+          "hit": 0.0,
+          "hit@1": 0.0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "first_rank": null
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.25,
+          "recall": 1.0,
+          "first_rank": 4
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 0.0,
+          "rr": 0.25,
+          "recall": 1.0,
+          "first_rank": 4
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 156
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 81
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 82
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 34
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 163
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 154
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 72
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 37,
+            "chunk": 236
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 78
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 82
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 82
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 72
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 153
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 81
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 78
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 81
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 82
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 149
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 72
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 156
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-13",
+      "type": "fact",
+      "question": "Can FastAPI dependencies be async functions?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 6
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 7
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 8
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 6
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 7
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 8
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 9
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 6
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 7
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 8
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 9
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 6
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 7
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 8
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 9
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-14",
+      "type": "paraphrase",
+      "question": "In FastAPI, what does it mean to inject dependencies?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 8
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 9
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 6
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 7
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 5
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 9
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 9
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 7
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 8
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 0
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 8
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 9
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 6
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-15",
+      "type": "keyword",
+      "question": "How can I avoid repeating Annotated[dict, Depends(common_parameters)] in every endpoint?",
+      "scores": {
+        "dense": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "bm25": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid@30": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "hit": 1.0,
+          "hit@1": 1.0,
+          "rr": 1.0,
+          "recall": 1.0,
+          "first_rank": 1
+        }
+      },
+      "top": {
+        "dense": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 5
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "bm25": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 5
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 55,
+            "chunk": 340
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 3
+          }
+        ],
+        "hybrid": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 5
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "irs_p463.pdf",
+            "page": 55,
+            "chunk": 340
+          }
+        ],
+        "hybrid_rerank": [
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 5
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 2
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 4
+          },
+          {
+            "filename": "fastapi_dependencies.md",
+            "page": null,
+            "chunk": 3
+          },
+          {
+            "filename": "rfc6749_oauth2.txt",
+            "page": null,
+            "chunk": 58
+          }
+        ]
+      }
+    }
+  ]
+}
