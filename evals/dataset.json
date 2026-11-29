@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "notes": "Retrieval eval set for Nexus. See evals/README.md for the schema and matching rules. Pages are PDF page indexes (1-based, as the Nexus parser counts them), not printed page numbers. Non-PDF files have no pages, so 'pages' is null.",
+  "questions": [
+    {
+      "id": "hb-01",
+      "type": "fact",
+      "question": "How many days of paid annual leave do full-time employees get under the 2025 handbook?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["receive 24 days of paid annual leave"]}
+      ],
+      "reference_answer": "24 days per calendar year."
+    },
+    {
+      "id": "hb-02",
+      "type": "fact",
+      "question": "How long is the probation period at Quillbrook Labs?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx", "quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["probation period of 90 days"]}
+      ],
+      "reference_answer": "90 days. During probation, either side can end the contract with 7 days of notice."
+    },
+    {
+      "id": "hb-03",
+      "type": "keyword",
+      "question": "What is form EXP-7 used for?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx", "quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["claimed with form EXP-7"]}
+      ],
+      "reference_answer": "Claiming business expenses in the finance portal, within 30 days of the expense."
+    },
+    {
+      "id": "hb-04",
+      "type": "keyword",
+      "question": "What is SEC-112?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx", "quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["has the ID SEC-112"]}
+      ],
+      "reference_answer": "The ID of the Quillbrook Labs information security policy, which all employees must read in their first week."
+    },
+    {
+      "id": "hb-05",
+      "type": "keyword",
+      "question": "What is the QB-Key and where is it required?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx", "quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["called the QB-Key"]}
+      ],
+      "reference_answer": "The company hardware key for multi-factor authentication. It is mandatory for email, the finance portal, and source code repositories."
+    },
+    {
+      "id": "hb-06",
+      "type": "paraphrase",
+      "question": "I have the flu. According to the 2025 handbook, after how many days off do I need a medical certificate?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["more than 2 consecutive working days"]}
+      ],
+      "reference_answer": "A doctor's note is required when the absence lasts more than 2 consecutive working days."
+    },
+    {
+      "id": "hb-07",
+      "type": "paraphrase",
+      "question": "How much money do new hires get in 2025 to set up their desk at home?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["home office stipend of 400 EUR"]}
+      ],
+      "reference_answer": "A one-time home office stipend of 400 EUR, plus an internet allowance of 20 EUR per month."
+    },
+    {
+      "id": "hb-08",
+      "type": "paraphrase",
+      "question": "Under the 2025 rules, how much warning must a team manager give before quitting?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["60 days for people managers"]}
+      ],
+      "reference_answer": "60 days, in writing to the team lead and People Operations."
+    },
+    {
+      "id": "hb-09",
+      "type": "paraphrase",
+      "question": "Can I take a plane to a business meeting in a city 300 km away?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx", "quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["Train travel is required for trips under 500 km"]}
+      ],
+      "reference_answer": "Not by default. Train travel is required for trips under 500 km; a flight needs an exception from the Finance Director."
+    },
+    {
+      "id": "hb-10",
+      "type": "version",
+      "question": "How many days per week could employees work from home under the 2024 handbook?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx"], "pages": null, "evidence": ["remotely for up to 2 days per week"]}
+      ],
+      "reference_answer": "Up to 2 days per week (3 days in the 2025 handbook)."
+    },
+    {
+      "id": "hb-11",
+      "type": "version",
+      "question": "What were the core hours in the 2024 handbook?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx"], "pages": null, "evidence": ["Core hours are 10:00 to 15:00"]}
+      ],
+      "reference_answer": "10:00 to 15:00 local office time."
+    },
+    {
+      "id": "hb-12",
+      "type": "version",
+      "question": "Within how many hours must a lost laptop be reported under the 2025 handbook?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["security desk within 2 hours"]}
+      ],
+      "reference_answer": "Within 2 hours, through the #sec-desk channel."
+    },
+    {
+      "id": "hb-13",
+      "type": "multi",
+      "question": "How did parental leave change between the 2024 and 2025 handbooks?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx"], "pages": null, "evidence": ["Parental leave is 16 weeks"]},
+        {"files": ["quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["Parental leave is 20 weeks"]}
+      ],
+      "reference_answer": "It increased from 16 weeks to 20 weeks at full pay."
+    },
+    {
+      "id": "hb-14",
+      "type": "multi",
+      "question": "By how much did the yearly learning budget increase from 2024 to 2025?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx"], "pages": null, "evidence": ["learning budget of 1,200 EUR per year"]},
+        {"files": ["quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["learning budget of 1,500 EUR per year"]}
+      ],
+      "reference_answer": "By 300 EUR, from 1,200 EUR to 1,500 EUR per year."
+    },
+    {
+      "id": "hb-15",
+      "type": "multi",
+      "question": "How much would an employee pay for one Fernlight Desk Lamp with the employee discount?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx", "quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["30 percent discount"]},
+        {"files": ["product_catalog.csv"], "pages": null, "evidence": ["QB-1001, Fernlight Desk Lamp, lighting, 89.00"]}
+      ],
+      "reference_answer": "62.30 EUR (30 percent off the 89.00 EUR list price)."
+    },
+    {
+      "id": "hb-16",
+      "type": "multi",
+      "question": "Can employees buy the Halo Clip Lamp with the employee discount?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx", "quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["that have the status active"]},
+        {"files": ["product_catalog.csv"], "pages": null, "evidence": ["QB-1003, Halo Clip Lamp, lighting, 45.00, 2020, discontinued"]}
+      ],
+      "reference_answer": "No. The discount applies only to active products, and the Halo Clip Lamp is discontinued."
+    },
+    {
+      "id": "hb-17",
+      "type": "keyword",
+      "question": "What is the list price of QB-1012?",
+      "targets": [
+        {"files": ["product_catalog.csv"], "pages": null, "evidence": ["QB-1012, Northlight Daylight Panel, lighting, 210.00"]}
+      ],
+      "reference_answer": "210.00 EUR (Northlight Daylight Panel)."
+    },
+    {
+      "id": "hb-18",
+      "type": "multi",
+      "question": "Which Quillbrook Labs products were launched in 2025?",
+      "targets": [
+        {"files": ["product_catalog.csv"], "pages": null, "evidence": ["QB-1012, Northlight Daylight Panel, lighting, 210.00, 2025"]},
+        {"files": ["product_catalog.csv"], "pages": null, "evidence": ["QB-1014, Orbit Wireless Charger Duo, electronics, 79.00, 2025"]}
+      ],
+      "reference_answer": "The Northlight Daylight Panel (QB-1012) and the Orbit Wireless Charger Duo (QB-1014)."
+    },
+    {
+      "id": "hb-19",
+      "type": "fact",
+      "question": "What is the daily meal allowance for an international business trip under the 2025 handbook?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["65 EUR for international trips"]}
+      ],
+      "reference_answer": "65 EUR per day."
+    },
+    {
+      "id": "hb-20",
+      "type": "fact",
+      "question": "Who must approve an expense claim of 800 EUR?",
+      "targets": [
+        {"files": ["quillbrook_handbook_2024.docx", "quillbrook_handbook_2025.docx"], "pages": null, "evidence": ["Claims above 500 EUR also need approval from the Finance Director"]}
+      ],
+      "reference_answer": "The team lead and the Finance Director, because the claim is above 500 EUR."
+    },
+    {
+      "id": "un-01",
+      "type": "unanswerable",
+      "question": "What is the stock option vesting schedule at Quillbrook Labs?",
+      "targets": [],
+      "reference_answer": "Not in the documents."
+    },
+    {
+      "id": "un-02",
+      "type": "unanswerable",
+      "question": "Who is the CEO of Quillbrook Labs?",
+      "targets": [],
+      "reference_answer": "Not in the documents."
+    },
+    {
+      "id": "un-03",
+      "type": "unanswerable",
+      "question": "Which health insurance provider does Quillbrook Labs use?",
+      "targets": [],
+      "reference_answer": "Not in the documents."
+    },
+    {
+      "id": "un-04",
+      "type": "unanswerable",
+      "question": "How many days of annual leave do part-time employees get at Quillbrook Labs?",
+      "targets": [],
+      "reference_answer": "Not in the documents. The handbook states leave only for full-time employees."
+    },
+    {
+      "id": "pub-01",
+      "type": "fact",
+      "question": "What are the six Functions of the NIST CSF 2.0 Core?",
+      "targets": [
+        {"files": ["nist_csf_2.0.pdf"], "pages": [8], "evidence": ["GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, and RECOVER"]}
+      ],
+      "reference_answer": "Govern, Identify, Protect, Detect, Respond, and Recover."
+    },
+    {
+      "id": "pub-02",
+      "type": "keyword",
+      "question": "What does the GV.OC category cover in NIST CSF 2.0?",
+      "targets": [
+        {"files": ["nist_csf_2.0.pdf"], "pages": [21], "evidence": ["Organizational Context (GV.OC): The circumstances"]}
+      ],
+      "reference_answer": "Organizational Context: the mission, stakeholder expectations, dependencies, and legal, regulatory, and contractual requirements around cybersecurity risk management decisions."
+    },
+    {
+      "id": "pub-03",
+      "type": "paraphrase",
+      "question": "How can an industry group publish a shared set of cybersecurity goals that companies use as a starting point?",
+      "targets": [
+        {"files": ["nist_csf_2.0.pdf"], "pages": [11, 31], "evidence": ["A Community Profile is typically developed for a particular sector"]}
+      ],
+      "reference_answer": "With a Community Profile, which an organization can use as the basis for its own Target Profile."
+    },
+    {
+      "id": "pub-04",
+      "type": "keyword",
+      "question": "What does Tier 1 (Partial) mean for cybersecurity risk governance in the CSF?",
+      "targets": [
+        {"files": ["nist_csf_2.0.pdf"], "pages": [29], "evidence": ["Tier 1: Partial Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner"]}
+      ],
+      "reference_answer": "The organizational cybersecurity risk strategy is applied in an ad hoc manner."
+    },
+    {
+      "id": "pub-05",
+      "type": "fact",
+      "question": "What is the purpose of the RESPOND Function in NIST CSF 2.0?",
+      "targets": [
+        {"files": ["nist_csf_2.0.pdf"], "pages": [9], "evidence": ["RESPOND supports the ability to contain the effects of cybersecurity incidents"]}
+      ],
+      "reference_answer": "To take action on detected cybersecurity incidents and contain their effects."
+    },
+    {
+      "id": "pub-06",
+      "type": "fact",
+      "question": "How much can I deduct for business gifts to one person in a tax year?",
+      "targets": [
+        {"files": ["irs_p463.pdf"], "pages": [16], "evidence": ["deduct no more than $25 for business gifts"]}
+      ],
+      "reference_answer": "No more than $25 per person per tax year."
+    },
+    {
+      "id": "pub-07",
+      "type": "fact",
+      "question": "What is the 2025 standard mileage rate for business use of a car?",
+      "targets": [
+        {"files": ["irs_p463.pdf"], "pages": [1, 20], "evidence": ["is 70 cents ($0.70) per mile"]}
+      ],
+      "reference_answer": "70 cents ($0.70) per mile."
+    },
+    {
+      "id": "pub-08",
+      "type": "paraphrase",
+      "question": "What portion of my food costs on a work trip can I write off?",
+      "targets": [
+        {"files": ["irs_p463.pdf"], "pages": [7], "evidence": ["deduct only 50% of the unreimbursed cost of your meals"]}
+      ],
+      "reference_answer": "Generally 50% of the unreimbursed cost of meals."
+    },
+    {
+      "id": "pub-09",
+      "type": "paraphrase",
+      "question": "If I work in one city but my family lives in another, which one counts as my home for tax purposes?",
+      "targets": [
+        {"files": ["irs_p463.pdf"], "pages": [3], "evidence": ["regardless of where you maintain your family home"]}
+      ],
+      "reference_answer": "Your tax home is generally your regular place of business, regardless of where your family home is."
+    },
+    {
+      "id": "pub-10",
+      "type": "keyword",
+      "question": "What does the invalid_grant error mean in OAuth 2.0?",
+      "targets": [
+        {"files": ["rfc6749_oauth2.txt"], "pages": null, "evidence": ["invalid_grant The provided authorization grant"]}
+      ],
+      "reference_answer": "The authorization grant or refresh token is invalid, expired, revoked, does not match the redirection URI, or was issued to another client."
+    },
+    {
+      "id": "pub-11",
+      "type": "fact",
+      "question": "What are the four grant types defined in OAuth 2.0?",
+      "targets": [
+        {
+          "files": ["rfc6749_oauth2.txt"],
+          "pages": null,
+          "evidence": [
+            "four grant types -- authorization code, implicit, resource owner password credentials, and client credentials",
+            "four grant types: authorization code, implicit, resource owner password credentials, and client credentials"
+          ]
+        }
+      ],
+      "reference_answer": "Authorization code, implicit, resource owner password credentials, and client credentials."
+    },
+    {
+      "id": "pub-12",
+      "type": "paraphrase",
+      "question": "How long should an OAuth authorization code stay valid?",
+      "targets": [
+        {"files": ["rfc6749_oauth2.txt"], "pages": null, "evidence": ["maximum authorization code lifetime of 10 minutes is RECOMMENDED"]}
+      ],
+      "reference_answer": "A maximum lifetime of 10 minutes is recommended, and the code must be used only once."
+    },
+    {
+      "id": "pub-13",
+      "type": "fact",
+      "question": "Can FastAPI dependencies be async functions?",
+      "targets": [
+        {"files": ["fastapi_dependencies.md"], "pages": null, "evidence": ["You can use `async def` or normal `def`"]}
+      ],
+      "reference_answer": "Yes. Dependencies can use async def or def, and they can be mixed with either kind of path operation function."
+    },
+    {
+      "id": "pub-14",
+      "type": "paraphrase",
+      "question": "In FastAPI, what does it mean to inject dependencies?",
+      "targets": [
+        {"files": ["fastapi_dependencies.md"], "pages": null, "evidence": ["means, in programming, that there is a way for your code"]}
+      ],
+      "reference_answer": "Your code declares what it needs to work, and FastAPI provides those dependencies to it."
+    },
+    {
+      "id": "pub-15",
+      "type": "keyword",
+      "question": "How can I avoid repeating Annotated[dict, Depends(common_parameters)] in every endpoint?",
+      "targets": [
+        {"files": ["fastapi_dependencies.md"], "pages": null, "evidence": ["we can store that `Annotated` value in a variable"]}
+      ],
+      "reference_answer": "Store the Annotated value in a variable (a type alias) and reuse it in multiple places."
+    }
+  ]
+}
